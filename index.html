@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Gerund or infinitive – verb forms</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5faf2;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 2rem 1rem;
+            color: #1d3a1d;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(60, 100, 60, 0.06);
+            border: 1px solid #dce8d4;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #2c6b2c;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .subhead {
+            color: #4b724b;
+            border-left: 4px solid #a8d0a0;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .question {
+            background: #fcfcf7;
+            border-radius: 20px;
+            padding: 0.8rem 1rem;
+            margin-bottom: 1rem;
+            border-left: 3px solid #b6d7ab;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 6px;
+        }
+
+        .q-number {
+            font-weight: 700;
+            color: #3f6b3f;
+            min-width: 2.5rem;
+        }
+
+        .q-text {
+            font-weight: 500;
+            color: #1d3a1d;
+            flex: 1;
+        }
+
+        .q-text span.blank {
+            display: inline-block;
+            min-width: 100px;
+        }
+
+        .verb-input {
+            background: white;
+            border: 1px solid #cfe0c7;
+            border-radius: 60px;
+            padding: 6px 14px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #1f3f1f;
+            width: 200px;
+            max-width: 100%;
+            transition: 0.15s;
+            margin: 4px 0;
+        }
+
+        .verb-input:focus {
+            outline: none;
+            border-color: #6fbf6f;
+            background: #fafffa;
+        }
+
+        .verb-input.correct {
+            border-color: #3d8f3d;
+            background: #f0faea;
+        }
+        .verb-input.incorrect {
+            border-color: #c07a5a;
+            background: #fdf2ec;
+        }
+
+        .feedback {
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-left: 3rem;
+            width: 100%;
+            margin-top: 4px;
+            padding-left: 4px;
+        }
+
+        .correct-text {
+            color: #2a7a2a;
+        }
+        .incorrect-text {
+            color: #b85d3a;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.8rem 0 1rem;
+        }
+
+        button {
+            background: #e8f0e0;
+            border: 1px solid #bdd2b0;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #2d5a2d;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+
+        button:hover {
+            background: #dce8d0;
+            border-color: #94be88;
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: #4f8a4f;
+            border-color: #3f703f;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3f703f;
+        }
+
+        .score-box {
+            background: #f4faf0;
+            border-radius: 40px;
+            padding: 0.7rem 1.5rem;
+            border: 1px solid #cfe0c7;
+            margin-top: 0.8rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #2b552b;
+        }
+
+        .score-box span {
+            font-weight: 700;
+            color: #1d481d;
+        }
+
+        .note {
+            font-size: 0.85rem;
+            color: #4f6f4a;
+            margin-top: 1rem;
+            padding: 0.6rem 1rem;
+            background: #f6fbf2;
+            border-radius: 30px;
+            border: 1px solid #dce8d4;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #6d8f65;
+            margin-top: 2.2rem;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 1.2rem;
+            }
+            .verb-input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>📘 verb + gerund or infinitive</h1>
+        <div class="subhead">Put the verb in brackets into the correct form (gerund or infinitive).</div>
+
+        <div id="questionsContainer"></div>
+
+        <div class="actions">
+            <button id="checkBtn" class="btn-primary">✅ Check answers</button>
+            <button id="resetBtn">⟳ Reset all fields</button>
+        </div>
+
+        <div id="scoreDisplay" class="score-box">
+            <span id="scoreText">📊 Your score: 0 / 20</span>
+        </div>
+
+        <div class="note">
+            💡 <strong>Hint:</strong> Gerund = verb + <em>-ing</em> &nbsp;·&nbsp; Infinitive = <em>to</em> + base verb
+        </div>
+    </div>
+    <footer>gerund or infinitive · verb patterns · self-check exercise</footer>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // QUESTION DATA (20 items)
+    // --------------------------------------------------------------
+    const questions = [
+        { q: "I don't fancy ______________ (go) out tonight.", correct: "going" },
+        { q: "She avoided ______________ (tell) him about her plans.", correct: "telling" },
+        { q: "I would like ______________ (come) to the party with you.", correct: "to come" },
+        { q: "He enjoys ______________ (have) a bath in the evening.", correct: "having" },
+        { q: "She kept ______________ (talk) during the film.", correct: "talking" },
+        { q: "I am learning ______________ (speak) English.", correct: "to speak" },
+        { q: "Do you mind ______________ (give) me a hand?", correct: "giving" },
+        { q: "She helped me ______________ (carry) my suitcases.", correct: "to carry" },
+        { q: "I've finished ______________ (cook). Come and eat!", correct: "cooking" },
+        { q: "He decided ______________ (study) biology.", correct: "to study" },
+        { q: "I dislike ______________ (wait).", correct: "waiting" },
+        { q: "He asked ______________ (come) with us.", correct: "to come" },
+        { q: "I promise ______________ (help) you tomorrow.", correct: "to help" },
+        { q: "We discussed ______________ (go) to the cinema, but in the end we stayed at home.", correct: "going" },
+        { q: "She agreed ______________ (bring) the pudding.", correct: "to bring" },
+        { q: "I don't recommend ______________ (take) the bus. It takes forever!", correct: "taking" },
+        { q: "We hope ______________ (visit) Amsterdam next month.", correct: "to visit" },
+        { q: "She suggested ______________ (go) to the museum.", correct: "going" },
+        { q: "They plan ______________ (start) college in the autumn.", correct: "to start" },
+        { q: "I don't want ______________ (leave) yet.", correct: "to leave" }
+    ];
+
+    // --------------------------------------------------------------
+    // STATE
+    // --------------------------------------------------------------
+    let userAnswers = new Array(20).fill("");
+
+    // --------------------------------------------------------------
+    // RENDER
+    // --------------------------------------------------------------
+    function renderQuestions() {
+        const container = document.getElementById("questionsContainer");
+        if (!container) return;
+        container.innerHTML = "";
+
+        questions.forEach((item, idx) => {
+            const div = document.createElement("div");
+            div.className = "question";
+
+            // number + text
+            const numberSpan = document.createElement("span");
+            numberSpan.className = "q-number";
+            numberSpan.textContent = `${idx+1}.`;
+
+            const textSpan = document.createElement("span");
+            textSpan.className = "q-text";
+
+            // split the sentence at the blank indicator "______________"
+            const parts = item.q.split("______________");
+            if (parts.length === 2) {
+                textSpan.innerHTML = `${parts[0]} <span class="blank"></span> ${parts[1]}`;
+            } else {
+                // fallback
+                textSpan.textContent = item.q;
+            }
+
+            // input field
+            const input = document.createElement("input");
+            input.type = "text";
+            input.className = "verb-input";
+            input.id = `input-${idx}`;
+            input.placeholder = "type here…";
+            input.autocomplete = "off";
+
+            // restore saved value
+            if (userAnswers[idx] && userAnswers[idx] !== "") {
+                input.value = userAnswers[idx];
+            }
+
+            input.addEventListener("input", (e) => {
+                userAnswers[idx] = e.target.value.trim();
+                // remove visual feedback styling when user changes input
+                input.classList.remove("correct", "incorrect");
+                const fb = document.getElementById(`fb-${idx}`);
+                if (fb) fb.innerHTML = "";
+                // update score placeholder (clear score)
+                const scoreSpan = document.getElementById("scoreText");
+                if (scoreSpan && !scoreSpan.innerText.includes("Click")) {
+                    // keep it but we won't auto-update score; just remove old feedback
+                }
+            });
+
+            // feedback line
+            const feedbackDiv = document.createElement("div");
+            feedbackDiv.className = "feedback";
+            feedbackDiv.id = `fb-${idx}`;
+
+            // assemble
+            div.appendChild(numberSpan);
+            div.appendChild(textSpan);
+            div.appendChild(input);
+            div.appendChild(feedbackDiv);
+            container.appendChild(div);
+        });
+    }
+
+    // --------------------------------------------------------------
+    // CHECK ANSWERS
+    // --------------------------------------------------------------
+    function checkAnswers() {
+        let correctCount = 0;
+        let allFilled = true;
+
+        for (let i = 0; i < questions.length; i++) {
+            const input = document.getElementById(`input-${i}`);
+            const fb = document.getElementById(`fb-${i}`);
+            if (!input || !fb) continue;
+
+            const userVal = userAnswers[i] || "";
+            const expected = questions[i].correct;
+
+            // normalize: trim, lower case (but keep to for infinitive)
+            const normalizedUser = userVal.trim().toLowerCase();
+            const normalizedExpected = expected.toLowerCase();
+
+            const isCorrect = (normalizedUser === normalizedExpected);
+            const isFilled = (userVal.trim() !== "");
+
+            if (!isFilled) allFilled = false;
+
+            // styling
+            input.classList.remove("correct", "incorrect");
+            if (isFilled) {
+                if (isCorrect) {
+                    input.classList.add("correct");
+                    correctCount++;
+                    fb.innerHTML = `✓ Correct`;
+                    fb.className = "feedback correct-text";
+                } else {
+                    input.classList.add("incorrect");
+                    fb.innerHTML = `✗ Incorrect. Expected: <strong>${expected}</strong>`;
+                    fb.className = "feedback incorrect-text";
+                }
+            } else {
+                fb.innerHTML = `⏳ Please type an answer.`;
+                fb.className = "feedback";
+                fb.style.color = "#a0854a";
+            }
+        }
+
+        // update score
+        const scoreSpan = document.getElementById("scoreText");
+        if (scoreSpan) {
+            if (!allFilled) {
+                scoreSpan.innerHTML = `📊 Your score: ${correctCount} / 20 &nbsp; (${20 - correctCount} remaining, some blank)`;
+            } else {
+                scoreSpan.innerHTML = `📊 Your score: ${correctCount} / 20`;
+            }
+        }
+
+        // save to localStorage
+        saveToLocal();
+    }
+
+    // --------------------------------------------------------------
+    // RESET
+    // --------------------------------------------------------------
+    function resetAll() {
+        for (let i = 0; i < questions.length; i++) {
+            const input = document.getElementById(`input-${i}`);
+            const fb = document.getElementById(`fb-${i}`);
+            if (input) {
+                input.value = "";
+                input.classList.remove("correct", "incorrect");
+            }
+            if (fb) {
+                fb.innerHTML = "";
+                fb.className = "feedback";
+                fb.style.color = "";
+            }
+            userAnswers[i] = "";
+        }
+        const scoreSpan = document.getElementById("scoreText");
+        if (scoreSpan) {
+            scoreSpan.innerHTML = `📊 Your score: 0 / 20`;
+        }
+        saveToLocal();
+    }
+
+    // --------------------------------------------------------------
+    // LOCAL STORAGE (optional persistence)
+    // --------------------------------------------------------------
+    function saveToLocal() {
+        try {
+            localStorage.setItem("gerundInfinitiveAnswers", JSON.stringify(userAnswers));
+        } catch (e) {}
+    }
+
+    function loadFromLocal() {
+        try {
+            const stored = localStorage.getItem("gerundInfinitiveAnswers");
+            if (stored) {
+                const parsed = JSON.parse(stored);
+                if (Array.isArray(parsed) && parsed.length === questions.length) {
+                    for (let i = 0; i < parsed.length; i++) {
+                        if (parsed[i] && parsed[i] !== "") {
+                            userAnswers[i] = parsed[i];
+                        }
+                    }
+                }
+            }
+        } catch (e) {}
+    }
+
+    // --------------------------------------------------------------
+    // INIT
+    // --------------------------------------------------------------
+    function init() {
+        loadFromLocal();
+        renderQuestions();
+        // populate fields from loaded answers
+        for (let i = 0; i < questions.length; i++) {
+            const input = document.getElementById(`input-${i}`);
+            if (input && userAnswers[i] && userAnswers[i] !== "") {
+                input.value = userAnswers[i];
+            }
+        }
+
+        document.getElementById("checkBtn").addEventListener("click", checkAnswers);
+        document.getElementById("resetBtn").addEventListener("click", resetAll);
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
